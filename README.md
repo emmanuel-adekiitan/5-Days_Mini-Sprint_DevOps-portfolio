@@ -40,3 +40,35 @@ Add this line (example):
 ```
 
 ✅ This proof must be visible in your browser screenshot submission.
+
+---
+
+## How date is generated
+The date was generated automatically
+
+Added this line
+
+```html
+<p class="footer-credits">
+  Pravin Mishra Portfolio v1.0 — Deployed on <span id="deployDate"></span> — By Emmanuel Adekiitan
+</p>
+```
+Then added the following javascript
+
+```java
+<script>
+  function setDeployDate() {
+    const date = new Date();
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    
+    // Formats date to "DD Mon YYYY" (e.g., 04 Feb 2026)
+    const formattedDate = date.toLocaleDateString('en-GB', options);
+    
+    document.getElementById('deployDate').textContent = formattedDate;
+  }
+
+  // Run the function when the page loads
+  window.onload = setDeployDate;
+</script>
+```
+
