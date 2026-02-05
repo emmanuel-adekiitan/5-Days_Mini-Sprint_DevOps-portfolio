@@ -572,9 +572,7 @@
             <a href="https://www.youtube.com/@awswithpravinmishra" target="_blank"><i
                 class="fa-brands fa-youtube"></i></a>
           </div>
-           <p class="footer-credits">
-            Pravin Mishra Portfolio v1.0 — Deployed on <span id="deployDate"></span> —<b>By Emmanuel Adekiitan<b>
-            </p>
+           
            </p>
 
         </div>
@@ -605,6 +603,9 @@
 
       <!-- Bottom -->
       <div class="footer-bottom">
+        <p>
+          <b>Pravin Mishra Portfolio v1.0 — Deployed on <span id="deployDate"></span> — By Emmanuel Adekiitan</b>
+        </p>
         <p>© <span id="year"></span> Pravin Mishra. All rights reserved.</p>
         <p>Crafted with <span>cloud</span> excellence by Pravin Mishra</p>
       </div>
@@ -612,23 +613,28 @@
     </div>
   </footer>
 
-    // Developer: Emmanuel Adekiitan
-    
     <script>
-       function setDeployDate() {
-         const date = new Date();
-          const options = { day: '2-digit', month: 'short', year: 'numeric' };
-    
-          // Formats date to "DD Mon YYYY" (e.g., 04 Feb 2026)
-          const formattedDate = date.toLocaleDateString('en-GB', options);
-    
-          document.getElementById('deployDate').textContent = formattedDate;
-     }
+    function setDeployDate() {
+      // Set the year for the copyright
+      const date = new Date();
+      if(document.getElementById('year')) {
+          document.getElementById('year').textContent = date.getFullYear();
+      }
 
-     // Run the function when the page loads
-     window.onload = setDeployDate;
+      // Format and set the deployment date
+      const options = { day: '2-digit', month: 'short', year: 'numeric' };
+      const formattedDate = date.toLocaleDateString('en-GB', options).replace(/ /g, ' ');
+      
+      const deployElem = document.getElementById('deployDate');
+      if(deployElem) {
+          deployElem.textContent = formattedDate;
+      }
+    }
+
+    // Run when the page loads
+    window.onload = setDeployDate;
+  
    </script>
-
 
 </body>
 
